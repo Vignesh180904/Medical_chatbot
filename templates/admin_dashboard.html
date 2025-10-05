@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <h2>🏥 Admin Dashboard</h2>
+
+    <!-- Add New Location (e.g., City) -->
+    <div class="card">
+        <h3>🌍 Add New Location</h3>
+        <form method="POST" action="{{ url_for('admin_add_location') }}">
+            <input type="text" name="location_name" placeholder="Enter location (e.g., Chicago, Delhi)" required>
+            <button type="submit">Add Location</button>
+        </form>
+    </div>
+
+    <!-- Add Hospital to Existing Location -->
+    <div class="card">
+        <h3>➕ Add Hospital to Location</h3>
+        <form method="POST" action="{{ url_for('admin_add_hospital') }}">
+            <select name="location" required>
+                <option value="">-- Select Location --</option>
+                {% for loc in locations %}
+                <option value="{{ loc }}">{{ loc }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="hospital_name" placeholder="Hospital Name (e.g., City General Hospital)" required>
+            <button type="submit">Add Hospital</button>
+        </form>
+    </div>
+
+    <!-- Update Medicine Stock -->
+    <div class="card">
+        <h3>📦 Update Medicine Stock</h3>
+        <form method="POST" action="{{ url_for('update_stock') }}">
+            <select name="hospital" required>
+                <option value="">-- Select Hospital --</option>
+                {% for hosp in all_hospitals %}
+                <option value="{{ hosp }}">{{ hosp }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="medicine" list="medicines" placeholder="Medicine Name" required>
+            <datalist id="medicines">
+                {% for med in medicine_info.keys() %}
+                <option value="{{ med }}">
+                {% endfor %}
+            </datalist>
+            <input type="number" name="quantity" placeholder="Quantity" min="0" required>
+            <button type="submit">Update Stock</button>
+        </form>
+    </div>
+
+    <!-- Stock Overview -->
+    <div class="card">
+        <h3>📊 Current Stock Overview</h3>
+        {% for hospital in all_hospitals %}
+        <div class="hospital-section">
+            <h4>{{ hospital }}</h4>
+            <ul>
+            {% for med, qty in stock[hospital].items() %}
+                <li>
+                    <strong>{{ med }}</strong>: {{ qty }} units
+                    <br><em>{{ medicine_info[med].description }}</em>
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

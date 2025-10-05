@@ -1,0 +1,17 @@
+<!-- templates/select_hospital.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container">
+    <h2>🏥 Select Hospital in {{ location }}</h2>
+    <form method="POST" action="{{ url_for('set_hospital') }}">
+        <select name="hospital" required>
+            <option value="">-- Choose a hospital --</option>
+            {% for hosp in hospitals %}
+            <option value="{{ hosp }}">{{ hosp }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Confirm Hospital</button>
+    </form>
+    <p><small>You can change this later in your profile.</small></p>
+</div>
+{% endblock %}

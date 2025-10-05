@@ -1,0 +1,17 @@
+<!-- templates/select_location.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container">
+    <h2>📍 Select Your Location</h2>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="POST" action="{{ url_for('set_location') }}">
+        <select name="location" required>
+            <option value="">-- Choose a city/region --</option>
+            {% for loc in locations %}
+            <option value="{{ loc }}">{{ loc }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Continue</button>
+    </form>
+</div>
+{% endblock %}

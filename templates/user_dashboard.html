@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <h2>Welcome!</h2>
+    <p>Your location: <strong>{{ location }}</strong></p>
+    <p>Ask our chatbot about medicine availability below:</p>
+    
+    <div id="chatbot-container">
+        <div id="chat-messages">
+            <div class="message bot">Hello! 😊 I can check if a medicine is available at {{ location }}. Just ask!</div>
+        </div>
+        <div id="chat-input">
+            <input type="text" id="user-message" placeholder="e.g., Do you have Paracetamol?">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}
